@@ -1,42 +1,42 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/theme-init.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0912">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Portfólio de Melissa Medeiros — desenvolvimento de software, automação, projetos e criatividade.">
   <meta property="og:title" content="Melissa Medeiros — honeythisa">
   <meta property="og:description" content="Código, criatividade e outras obsessões.">
   <meta property="og:type" content="website">
-  <title>Melissa Medeiros — honeythisa</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <title>Portfolio — Melissa</title>
+  <link rel="icon" href="assets/ufo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme.js" defer></script>
 
   <!-- Bibliotecas de animação (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/motion@11.11.17/dist/motion.js"></script>
-  <script src="script.js" defer></script>
+  <script src="js/script.js" defer></script>
 </head>
-<body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<body class="github-docs">
   <header class="header" id="top">
-    <a class="brand" href="#top" aria-label="Voltar ao início"><span class="brand-icon">h.</span><span>honeythisa<span class="purple">/</span>dev</span></a>
+    <a class="brand" href="#top" aria-label="Voltar ao início"><img class="brand-logo" src="assets/ufo.svg" alt=""></a>
     <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav" aria-label="Navegação principal">
-      <a href="#sobre">Sobre</a><a href="#stack">Stack</a><a href="#projetos">Projetos</a><a href="#interesses">Universo</a>
+      <a href="#sobre">Sobre</a><a href="#stack">Stack</a><a href="#projetos">Projetos</a><a href="#interesses">Notes</a>
     </nav>
-    <a class="nav-cta" href="#contato">Vamos conversar <span>↗</span></a>
+    <div class="header-actions">
+      <a class="nav-cta" href="#contato">Contate-me! <span>↗</span></a>
+      <button class="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☾</span></button>
+    </div>
   </header>
 
   <main>
     <section class="hero section" id="inicio">
       <div class="hero-grid"></div>
       <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="status-dot"></span> PORTFÓLIO PESSOAL <i>·</i></div>
+        <div class="eyebrow"><span class="status-dot"></span> PORTFOLIO PESSOAL <i>·</i></div>
         <p class="overline">Melissa Medeiros Teodoro</p>
         <h1>Analista<br>e Desenvolvedora de <span class="gradient-text">Sistemas<span class="period">.</span></span></h1>
         <!-- Typed.js digita dentro de #typed-output -->
@@ -63,25 +63,41 @@
 
     <section class="section about-section" id="sobre">
       <div class="section-heading reveal"><span class="section-index">01 / SOBRE</span><span class="heading-rule"></span><span class="heading-note">UM POUCO SOBRE MIM</span></div>
-      <div class="about-grid">
-        <div class="about-intro reveal">
-          <p class="mini-label">QUEM ESTÁ POR TRÁS DO CÓDIGO?</p>
-          <h2>Entre lógica,<br><em>ideias e pixels.</em></h2>
-          <img src="assets/ufo.png" alt="Ilustração de um disco voador" class="about-ufo reveal">
+      <div class="about-content">
+        <div class="fact-strip reveal">
+          <div><strong>N2</strong><span>Suporte técnico</span></div>
+          <div><strong>A.D.S.</strong><span>IFTM · 2023–2025</span></div>
+          <div><strong>I.A.</strong><span>Automação e soluções</span></div>
+          <div><strong>SCRUM</strong><span>Processos ágeis</span></div>
         </div>
-        <div class="about-copy reveal">
-          <p>Sou a Mel, profissional de Tecnologia da Informação, tecnóloga em Análise e Desenvolvimento de Sistemas pelo IFTM, com experiência em suporte técnico nível 2 e organização operacional.</p>
-          <p>Atuei como Assistente de TI N2 na Jalles, com resolução de incidentes, manutenção de sistemas, melhoria contínua de processos, apoio a auditorias e automação de rotinas com ferramentas de Inteligência Artificial. Também tenho vivência com metodologias ágeis, dados, sensores, aplicações web, redes, bancos de dados e ambientes Linux.</p>
-          <p>Fora do código, encontro inspiração em música, cinema, animações, ficção científica e universos um pouco fora do comum.</p>
-          <a class="button button-primary curriculum-link" href="https://1drv.ms/w/c/6497934e3a32241d/IQDN1Sam-6WaT7yXDoL5UdlUAfFkI4xyFb4myD8b7qKrD_0?e=rqYlaM" target="_blank" rel="noopener noreferrer">curriculum vitae <span>↗</span></a>
+        <div class="about-grid">
+          <div class="about-intro reveal">
+            <p class="mini-label">QUEM ESTÁ POR TRÁS DO CÓDIGO?</p>
+            <h2>Entre lógica,<br><em>ideias e pixels.</em></h2>
+            <img src="assets/ufo.png" alt="Ilustração de um disco voador" class="about-ufo reveal">
+          </div>
+          <div class="about-copy reveal">
+            <p>Me chamo Melissa Medeiros Teodoro, sou tecnóloga em Análise e Desenvolvimento de Sistemas pelo Instituto Federal do Triângulo Mineiro (IFTM) e profissional da área de Tecnologia da Informação.</p>
+            <p>Tenho experiência em suporte técnico nível 2, resolução de incidentes, manutenção de sistemas e melhoria contínua de processos. Ao longo da minha trajetória, também desenvolvi conhecimentos em automação de rotinas com Inteligência Artificial, metodologias ágeis, desenvolvimento web, bancos de dados, redes e ambientes Linux.</p>
+            <p>Em meu tempo livre, encontro inspiração em música, anime, ficção científica e universos um pouco fora do comum.</p>
+            <button class="button button-primary curriculum-link" id="reveal-curriculum" aria-label="Ver currículo">CV <span>↓</span></button>
+          </div>
         </div>
       </div>
-      <div class="fact-strip reveal">
-        <div><strong>N2</strong><span>Suporte técnico</span></div>
-        <div><strong>ADS</strong><span>IFTM · 2023–2025</span></div>
-        <div><strong>IA</strong><span>Automação e soluções</span></div>
-        <div><strong>SCRUM</strong><span>Processos ágeis</span></div>
-      </div>
+    </section>
+
+    <section class="section curriculum-section hidden" id="curriculo">
+      <section class="poster-preview reveal" aria-labelledby="curriculum-title">
+        <div class="poster-preview-header">
+          <div>
+            <span class="project-type">CURRÍCULO</span>
+            <h2 id="curriculum-title">Curriculum Vitae</h2>
+            <p>Formação acadêmica, experiência profissional e habilidades técnicas.</p>
+          </div>
+          <a class="project-return" href="assets/curriculoMelissa.pdf" target="_blank" rel="noopener noreferrer">Abrir currículo em outra aba ↗</a>
+        </div>
+        <iframe class="poster-frame" id="curriculum-iframe" title="Currículo Vitae de Melissa Medeiros"></iframe>
+      </section>
     </section>
 
     <section class="section stack-section" id="stack">
@@ -100,10 +116,13 @@
       <div class="section-heading reveal"><span class="section-index">03 / PROJETOS</span><span class="heading-rule"></span><span class="heading-note">IDEIAS QUE SAÍRAM DO PAPEL</span></div>
       <div class="projects-head reveal"><h2>Construindo<br><em>possibilidades.</em></h2><p>Experiências acadêmicas, iniciativas colaborativas e projetos que conectam tecnologia a problemas reais.</p></div>
       <div class="project-list">
-        <article class="project-card reveal"><div class="project-number">01</div><div class="project-main"><span class="project-type">PESQUISA / EDUCAÇÃO</span><h3>PROGY — Card Game</h3><p>Jogo de cartas desenvolvido para apoiar o ensino de conceitos fundamentais de programação, aproximando teoria e prática de forma lúdica.</p><div class="project-tags"><span>Gamificação</span><span>Lógica de programação</span><span>Educação</span></div></div><div class="project-side"><span class="project-mark">✳</span><span>IFTM · 2022</span></div></article>
-        <article class="project-card reveal"><div class="project-number">02</div><div class="project-main"><span class="project-type">DADOS / MONITORAMENTO</span><h3>Sensoriamento remoto</h3><p>Participação em projeto de capacitação voltado à coleta, ao armazenamento e à visualização de dados climáticos em tempo real, com dashboard analítico para consulta e análise.</p><div class="project-tags"><span>Dados</span><span>Dashboard</span><span>Monitoramento</span></div></div><div class="project-side"><span class="project-mark">◈</span><span>EMBRAPII · 2024</span></div></article>
-        <article class="project-card reveal"><div class="project-number">03</div><div class="project-main"><span class="project-type">IA / CONTRATOS</span><h3>Underwriter — Granto Contratos</h3><p>Desenvolvimento de uma solução para leitura e extração estruturada de informações de contratos, como objeto, valor e prazo, após a premiação da equipe 4Bits no desafio da Granto Seguros.</p><div class="project-tags"><span>IA</span><span>Extração de dados</span><span>Inovação</span></div></div><div class="project-side"><span class="project-mark">⌘</span><span>NIT IFTM · 2024</span></div></article>
-        <article class="project-card reveal"><div class="project-number">04</div><div class="project-main"><span class="project-type">EXTENSÃO / CAPACITAÇÃO</span><h3>Projeto de extensão LACIA</h3><p>Oficina sobre desenvolvimento de sistemas aplicado ao ensino e à aprendizagem, incentivando o uso da tecnologia como ferramenta educacional.</p><div class="project-tags"><span>Extensão</span><span>Ensino</span><span>Desenvolvimento</span></div></div><div class="project-side"><span class="project-mark">⌁</span><span>IFTM · 2023</span></div></article>
+        <a class="project-card project-card-link reveal" href="pages/progy.html" aria-label="Ler sobre o projeto PROGY — Card Game"><div class="project-number">01</div><div class="project-main"><span class="project-type">PESQUISA / EDUCAÇÃO</span><h3>PROGY — Card Game</h3><p>Jogo de cartas desenvolvido para apoiar o ensino de conceitos fundamentais de programação, aproximando teoria e prática de forma lúdica.</p><div class="project-tags"><span>Gamificação</span><span>Lógica de programação</span><span>Educação</span></div></div><div class="project-side"><span class="project-mark">✳</span><span>IFTM · 2022</span></div></a>
+        <a class="project-card project-card-link reveal" href="pages/lacia.html" aria-label="Ler sobre o Projeto de extensão LACIA"><div class="project-number">02</div><div class="project-main"><span class="project-type">EXTENSÃO / CAPACITAÇÃO</span><h3>Projeto de extensão LACIA</h3><p>Oficina de desenvolvimento de sistemas com interfaces e protótipos de gestão, incluindo CRUD de biblioteca e cadastro de pet shop.</p><div class="project-tags"><span>Extensão</span><span>Interfaces</span><span>CRUD</span></div></div><div class="project-side"><span class="project-mark">⌁</span><span>IFTM · 2023</span></div></a>
+        <a class="project-card project-card-link reveal" href="pages/sensoriamento.html" aria-label="Ler sobre o projeto de Sensoriamento remoto"><div class="project-number">03</div><div class="project-main"><span class="project-type">DADOS / MONITORAMENTO</span><h3>Sensoriamento remoto</h3><p>Capacitação EMBRAPII voltada ao PDI e ao networking, com prototipagem de banco de dados e análise de perfil empreendedor.</p><div class="project-tags"><span>PDI</span><span>Banco de dados</span><span>Networking</span></div></div><div class="project-side"><span class="project-mark">◈</span><span>EMBRAPII · 2024</span></div></a>
+        <a class="project-card project-card-link reveal" href="pages/underwriter.html" aria-label="Ler sobre o projeto vencedor Underwriter — Granto Contratos"><div class="project-number">04</div><div class="project-main"><span class="project-type">IA / CONTRATOS</span><h3>Underwriter — Granto Contratos</h3><p>Solução vencedora do 1º Desafio de Inovação NIT/IFTM, desenvolvida pela equipe 4Bits para interpretar documentos com Inteligência Artificial.</p><div class="project-tags"><span>IA</span><span>Extração de dados</span><span>Premiação</span></div></div><div class="project-side"><span class="project-mark">⌘</span><span>Equipe vencedora · 2024</span></div></a>
+        <a class="project-card project-card-link reveal" href="pages/drones-senar.html" aria-label="Ler sobre a capacitação em operação de aeronaves não tripuladas e drones pelo SENAR"><div class="project-number">05</div><div class="project-main"><span class="project-type">CAPACITAÇÃO / AGRICULTURA DE PRECISÃO</span><h3>Operação de Aeronaves Não Tripuladas e Drones</h3><p>Capacitação SENAR em operações básicas, mapeamento e interpretação agronômica de imagens com drones de asa rotativa.</p><div class="project-tags"><span>SENAR</span><span>Drones</span><span>Agricultura de precisão</span></div></div><div class="project-side"><span class="project-mark">⌁</span><span>Certificação</span></div></a>
+        <a class="project-card project-card-link reveal" href="pages/desenvolvimento-emocional.html" aria-label="Ler sobre a capacitação Desenvolvimento Emocional para o Mercado de Trabalho"><div class="project-number">06</div><div class="project-main"><span class="project-type">DESENVOLVIMENTO PROFISSIONAL</span><h3>Desenvolvimento Emocional para o Mercado de Trabalho</h3><p>Capacitação voltada ao desenvolvimento emocional e à preparação para os desafios das relações e da atuação profissional.</p><div class="project-tags"><span>Inteligência emocional</span><span>Autoconhecimento</span><span>Carreira</span></div></div><div class="project-side"><span class="project-mark">✳</span><span>Certificação</span></div></a>
+        
       </div>
       <p class="project-footnote">* Alguns dos projetos ainda estão em atualização. Em breve, mais detalhes, imagens e repositórios.</p>
     </section>
@@ -111,10 +130,43 @@
     <section class="section universe-section" id="interesses">
       <div class="section-heading reveal"><span class="section-index">04 / FORA DO CÓDIGO</span><span class="heading-rule"></span><span class="heading-note">MEU UNIVERSO PARTICULAR</span></div>
       <div class="universe-head reveal"><h2>Nem só de<br><em>código vive a Mel.</em></h2><p>Referências, histórias e sons que alimentam a criatividade — porque boas ideias também vêm de fora da tela.</p></div>
-      <div class="interest-grid">
-        <article class="interest-card interest-film reveal"><span class="interest-icon">✦</span><span class="interest-kicker">01 / PLAY</span><h3>Filmes & séries</h3><p>Ficção científica, suspense, terror, animações e histórias que ficam na cabeça.</p><div class="interest-footer">SCOOBY-DOO · GRAVITY FALLS · SUPERNATURAL</div></article>
-        <article class="interest-card interest-music reveal"><span class="interest-icon">♫</span><span class="interest-kicker">02 / LISTEN</span><h3>Música</h3><p>Do rock ao alternativo, com espaço para descobrir sons e artistas de outros universos.</p><div class="interest-footer">ROCK · METAL · ALTERNATIVE</div></article>
-        <article class="interest-card interest-geek reveal"><span class="interest-icon">⌘</span><span class="interest-kicker">03 / EXPLORE</span><h3>Cultura geek</h3><p>Animes, personagens, fantasia, jogos e mundos que expandem a imaginação.</p><div class="interest-footer">ANIME · GAMES · FANTASY</div></article>
+      <div class="interests" role="region" aria-roledescription="carrossel" aria-label="Fora do código" tabindex="0">
+        <div class="interest-stage">
+          <!-- Para ativar cada link, adicione href="https://..." ao respectivo <a>. 
+          <a class="interest-card interest-film">
+            <span class="interest-kicker">01 / PLAY</span>
+            <h3>Filmes &amp; séries</h3>
+            <p>Ficção científica, suspense, terror, animações e histórias que ficam na cabeça.</p>
+            <span class="interest-footer">Scooby-Doo · Gravity Falls · Supernatural</span>
+          </a>-->
+          <a class="interest-card interest-music" href="https://soundcloud.com/I9FWzw1TRiDv4LyzFH" target="_blank" rel="noopener noreferrer">
+            <span class="interest-kicker">01 / LISTEN</span>
+            <h3>Música</h3>
+            <p>Do rock ao alternativo, com espaço para descobrir sons e artistas de outros universos.</p>
+            <span class="interest-footer">Rock · Metal · Alternative</span>
+            <iframe class="soundcloud-embed" width="100%" height="320" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A998876260&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+          </a>
+          <!--
+          <a class="interest-card interest-geek">
+            <span class="interest-kicker">03 / EXPLORE</span>
+            <h3>Cultura geek</h3>
+            <p>Animes, personagens, fantasia, jogos e mundos que expandem a imaginação.</p>
+            <span class="interest-footer">Anime · Games · Fantasy</span>
+          </a>
+          -->
+          <a class="interest-card interest-progy" href="pages/progy.html" aria-label="Abrir página do projeto PROGY">
+            <span class="interest-kicker">02 / PLAY</span>
+            <h3>PROGY — Card Game</h3>
+            <p>Jogo de cartas para ensinar conceitos de programação de forma lúdica.</p>
+            <span class="interest-footer">Gamificação · Educação · IFTM</span>
+          </a>
+        </div>
+        <div class="interest-controls">
+          <button type="button" aria-label="Slide anterior">←</button>
+          <span aria-live="polite"></span>
+          <div class="interest-dots"></div>
+          <button type="button" aria-label="Próximo slide">→</button>
+        </div>
       </div>
     </section>
 
@@ -129,6 +181,6 @@
     </section>
   </main>
 
-  <footer class="footer"><a class="brand" href="#top"><span class="brand-icon">h.</span><span>honeythisa<span class="purple">/</span>dev</span></a><span>© <span id="year">2026</span> Honeythisa</span></footer>
+  <footer class="footer"><a class="brand footer-brand" href="#top" aria-label="Voltar ao início"><img class="brand-logo" src="assets/ufo.svg" alt=""></a><span class="footer-copyright">© <span id="year">2026</span> Honeythisa</span></footer>
 </body>
 </html>

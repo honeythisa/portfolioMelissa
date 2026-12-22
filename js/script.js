@@ -22,6 +22,16 @@ if (toggle && nav) {
   });
 }
 
+document.querySelectorAll('.brand[href="#top"]').forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+    });
+  });
+});
+
 const year = document.querySelector("#year");
 if (year) year.textContent = new Date().getFullYear();
 
@@ -77,8 +87,7 @@ function initMotionAnimations() {
   const groups = [
     ".fact-strip > div",
     ".stack-group",
-    ".project-card",
-    ".interest-card"
+    ".project-card"
   ];
 
   groups.forEach(selector => {
@@ -167,9 +176,88 @@ function initRevealFallback() {
 /* =========================================================
    Inicialização
    ========================================================= */
+function initInterests() {
+  const carousel = document.querySelector(".interests");
+  const stage = carousel.querySelector(".interest-stage");
+  const cards = [...stage.children];
+  const [prev, next] = carousel.querySelectorAll("button");
+  const status = carousel.querySelector("[aria-live]");
+  let current = 0;
+  const dots = cards.map((card, index) => {
+    card.draggable = false;
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label", card.querySelector("h3").textContent);
+    dot.onclick = () => show(index);
+    carousel.querySelector(".interest-dots").append(dot);
+    return dot;
+  });
+
+  function show(index) {
+    current = (index + cards.length) % cards.length;
+    cards.forEach((card, i) => {
+      const offset = (i - current + cards.length) % cards.length;
+      card.dataset.side = offset === 0 ? "center" : offset === 1 ? "right"
+        : offset === cards.length - 1 ? "left" : "back";
+      card.inert = i !== current;
+      dots[i].setAttribute("aria-current", String(i === current));
+    });
+    status.textContent = cards[current].querySelector("h3").textContent;
+  }
+
+  prev.onclick = () => show(current - 1);
+  next.onclick = () => show(current + 1);
+  carousel.addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    if (stage.contains(event.target)) carousel.focus({ preventScroll: true });
+    show(current + (event.key === "ArrowLeft" ? -1 : 1));
+  });
+
+  let start;
+  let dragged = false;
+  stage.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    dragged = false;
+    start = event;
+    event.target.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener("pointercancel", () => { start = null; });
+  stage.addEventListener("pointerup", event => {
+    if (event.pointerId !== start?.pointerId) return;
+    const dx = event.clientX - start.clientX;
+    const dy = event.clientY - start.clientY;
+    start = null;
+    dragged = Math.abs(dx) > 10;
+    if (Math.abs(dx) > Math.max(40, Math.abs(dy))) {
+      show(current + (dx < 0 ? 1 : -1));
+    }
+  });
+  stage.addEventListener("click", event => {
+    if (dragged && event.detail) event.preventDefault();
+  });
+  show(0);
+}
+
+function initCurriculumReveal() {
+  const btn = document.getElementById("reveal-curriculum");
+  const section = document.getElementById("curriculo");
+  const iframe = document.getElementById("curriculum-iframe");
+  if (!btn || !section || !iframe) return;
+
+  btn.addEventListener("click", () => {
+    section.classList.remove("hidden");
+    iframe.src = "assets/curriculoMelissa.pdf";
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
+    btn.style.display = "none";
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  initInterests();
   initTyped();
   initMotionAnimations();
   initMagneticButtons();
   initRevealFallback();
+  initCurriculumReveal();
 });
