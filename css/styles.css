@@ -396,6 +396,7 @@ a {
 }
 
 .profile-photo {
+    display: block;
     width: min(100%, 340px);
     aspect-ratio: 2 / 3;
     margin: 0;
@@ -430,6 +431,28 @@ a {
     object-fit: cover;
     object-position: center 30%;
     filter: saturate(.9) contrast(1.05)
+}
+
+.profile-photo-link {
+    position: absolute;
+    z-index: 1;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    padding: 8px 10px;
+    border: 1px solid #ffffff40;
+    border-radius: 6px;
+    background: #0b0912b8;
+    color: #ffffff;
+    font: 10px var(--mono);
+    text-align: center;
+    opacity: 0;
+    transition: opacity .2s ease
+}
+
+.profile-photo:hover .profile-photo-link,
+.profile-photo:focus-visible .profile-photo-link {
+    opacity: 1
 }
 
 .float-tag {
@@ -1066,6 +1089,34 @@ a {
 }
 .interest-music {
     min-height: 300px
+}
+.interest-linkedin { --glow: #0a66c2 }
+.interest-linkedin::before {
+    background: radial-gradient(circle at 30% 20%, #8ec7ff55, #0a66c2 22%, #10244a 45%, transparent 65%);
+    box-shadow: 0 -6px 45px #0a66c240;
+}
+.interest-linkedin .interest-footer {
+    align-self: start;
+    position: relative;
+    z-index: 1
+}
+.linkedin-photo {
+    display: block;
+    width: min(100%, 504px);
+    aspect-ratio: 504 / 624;
+    margin: 20px auto 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #171421
+}
+
+.linkedin-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%
 }
 .soundcloud-embed {
     margin-top: 20px;
