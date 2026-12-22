@@ -178,6 +178,46 @@ a {
     padding-bottom: 95px
 }
 
+@media(min-width:801px) {
+    .hero {
+        grid-template-columns: 1.1fr .9fr;
+    }
+
+    .hero-copy {
+        padding-left: clamp(56px, 11.5vw, 118px);
+    }
+
+    .hero-art {
+        width: calc(100% + 44px);
+        justify-self: end;
+        transform: translateX(24px);
+    }
+
+    .social-row {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        margin: 0;
+        transform: translateY(-50%);
+    }
+
+    .social-row a {
+        display: grid;
+        width: 22px;
+        height: 22px;
+        place-items: center;
+    }
+
+    .social-row svg {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+    }
+}
+
 .hero-grid {
     position: absolute;
     inset: 0 -10vw;
@@ -238,9 +278,9 @@ a {
 }
 
 .hero h1 {
-    font-size: clamp(46px, 5.7vw, 76px);
+    font-size: clamp(44px, 4.8vw, 64px);
     line-height: .99;
-    letter-spacing: -.075em;
+    letter-spacing: -.065em;
     margin: 0 0 24px;
     font-weight: 800
 }
@@ -347,6 +387,19 @@ a {
     color: #706a7b;
     font: 9px var(--mono);
     letter-spacing: 1px
+}
+
+.social-row a {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+}
+
+.social-row svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
 }
 
 .social-row a:hover {
