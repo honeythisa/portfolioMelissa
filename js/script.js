@@ -44,9 +44,9 @@ function initTyped() {
 
   new Typed("#typed-output", {
     strings: [
-      "suporte, automação e desenvolvimento com IA.",
-      "resolução de incidentes N2 e melhoria contínua.",
-      "soluções com IA aplicadas a problemas reais."
+      "integração de dados e desenvolvimento de soluções.",
+      "automação de processos com IA.",
+      "APIs e informações estruturadas para decisões."
     ],
     typeSpeed: 32,
     backSpeed: 14,
